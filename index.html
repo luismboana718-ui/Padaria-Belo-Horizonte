@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padaria Belo Horizonte | Pães, Bolos e Doces Artesanais</title>
+  <meta name="description" content="Padaria Belo Horizonte - Pães frescos, bolos, salgados, doces e bebidas. Tradição e sabor desde sempre.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">🥖</span>
+          <span>Belo Horizonte</span>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#inicio" class="nav-link active">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre nós</a></li>
+          <li class="nav-item">
+            <a href="#produtos" class="nav-link">Produtos ▾</a>
+            <div class="dropdown">
+              <a href="#produtos" data-cat="paes">Pães</a>
+              <a href="#produtos" data-cat="bolos">Bolos</a>
+              <a href="#produtos" data-cat="salgados">Salgados</a>
+              <a href="#produtos" data-cat="doces">Doces</a>
+              <a href="#produtos" data-cat="bebidas">Bebidas</a>
+              <a href="#produtos" data-cat="outros">Outros</a>
+            </div>
+          </li>
+          <li><a href="#promocoes" class="nav-link">Promoções</a></li>
+          <li><a href="#encomendas" class="nav-link">Encomendas</a></li>
+          <li><a href="#contactos" class="nav-link">Contactos</a></li>
+          <li><a href="#localizacao" class="nav-link">Localização</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="cliente.html" class="btn btn-primario btn-login">Área do Cliente</a>
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO / INÍCIO ========== -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>O sabor da <span>tradição</span> em cada fatia</h1>
+          <p>Na Padaria Belo Horizonte, cada pão, bolo e doce é feito com ingredientes selecionados e muito carinho. Venha sentir o aroma que aquece a alma.</p>
+          <div class="hero-btns">
+            <a href="#produtos" class="btn btn-primario">Ver Produtos</a>
+            <a href="#encomendas" class="btn btn-secundario">Fazer Encomenda</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <span class="hero-badge">Fresquinho!</span>
+            <span class="emoji">🥐</span>
+            <h3>Pão do Dia</h3>
+            <p>Assado todas as manhãs com farinha premium e fermentação natural.</p>
+            <p class="card-preco">desde 85 MT</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOBRE NÓS ========== -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <div class="section-titulo">
+        <h2>Sobre Nós</h2>
+      </div>
+      <div class="sobre-grid">
+        <div class="sobre-texto">
+          <h3>Uma história de farinha, forno e família</h3>
+          <p>A Padaria Belo Horizonte nasceu do sonho de trazer para a sua mesa o melhor da panificação artesanal portuguesa. Com receitas transmitidas de geração em geração e técnicas modernas, criamos produtos que unem tradição e qualidade.</p>
+          <p>Todos os dias, a partir das 4h da manhã, o nosso forno começa a trabalhar para garantir que tenha sempre pão quentinho, bolos fofos e salgados irresistíveis.</p>
+          <div class="sobre-stats">
+            <div class="stat">
+              <span class="stat-numero">15+</span>
+              <span class="stat-label">Anos de experiência</span>
+            </div>
+            <div class="stat">
+              <span class="stat-numero">50+</span>
+              <span class="stat-label">Produtos diários</span>
+            </div>
+            <div class="stat">
+              <span class="stat-numero">1000+</span>
+              <span class="stat-label">Clientes felizes</span>
+            </div>
+          </div>
+        </div>
+        <div class="sobre-visual">
+          <span class="emoji">👨‍🍳</span>
+          <h3>Feito com amor</h3>
+          <p>Ingredientes locais, zero conservantes artificiais e o cuidado de quem entende de pão de verdade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUTOS ========== -->
+  <section class="section" id="produtos" style="background: var(--cor-fundo-alt);">
+    <div class="container">
+      <div class="section-titulo">
+        <h2>Os Nossos Produtos</h2>
+      </div>
+      <p class="section-subtitulo">Escolha a categoria e descubra o que acabou de sair do forno.</p>
+
+      <div class="categorias" id="categorias">
+        <button class="categoria-btn active" data-cat="todos">Todos</button>
+        <button class="categoria-btn" data-cat="paes">🥖 Pães</button>
+        <button class="categoria-btn" data-cat="bolos">🎂 Bolos</button>
+        <button class="categoria-btn" data-cat="salgados">🥟 Salgados</button>
+        <button class="categoria-btn" data-cat="doces">🧁 Doces</button>
+        <button class="categoria-btn" data-cat="bebidas">☕ Bebidas</button>
+        <button class="categoria-btn" data-cat="outros">🎁 Outros</button>
+      </div>
+
+      <div class="cards-grid" id="produtosGrid">
+        <!-- Pães -->
+        <article class="card" data-cat="paes">
+          <div class="card-img">🥖</div>
+          <div class="card-body">
+            <h3>Pão de Mistura</h3>
+            <p>Tradicional pão português com farinha de trigo e centeio.</p>
+            <p class="card-preco">100 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="paes">
+          <div class="card-img">🍞</div>
+          <div class="card-body">
+            <h3>Pão de Forma Integral</h3>
+            <p>Rico em fibras, ideal para torradas e sandes saudáveis.</p>
+            <p class="card-preco">150 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="paes">
+          <div class="card-img">🥐</div>
+          <div class="card-body">
+            <h3>Croissant de Manteiga</h3>
+            <p>Folhado crocante e amanteigado, fresco todas as manhãs.</p>
+            <p class="card-preco">105 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bolos -->
+        <article class="card" data-cat="bolos">
+          <div class="card-img">🎂</div>
+          <div class="card-body">
+            <h3>Bolo de Chocolate</h3>
+            <p>Húmido e intenso, com cobertura de ganache caseira.</p>
+            <p class="card-preco">1.250 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="bolos">
+          <div class="card-img">🍰</div>
+          <div class="card-body">
+            <h3>Bolo de Iogurte</h3>
+            <p>Leve e fofo, perfeito para o lanche da tarde.</p>
+            <p class="card-preco">875 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Salgados -->
+        <article class="card" data-cat="salgados">
+          <div class="card-img">🥟</div>
+          <div class="card-body">
+            <h3>Pastel de Bacalhau</h3>
+            <p>O clássico português, crocante por fora e cremoso por dentro.</p>
+            <p class="card-preco">125 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="salgados">
+          <div class="card-img">🥪</div>
+          <div class="card-body">
+            <h3>Rissóis de Camarão</h3>
+            <p>Recheio generoso e massa dourada. Ideal para qualquer momento.</p>
+            <p class="card-preco">110 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Doces -->
+        <article class="card" data-cat="doces">
+          <div class="card-img">🧁</div>
+          <div class="card-body">
+            <h3>Pastel de Nata</h3>
+            <p>O nosso orgulho. Creme aveludado e massa crocante.</p>
+            <p class="card-preco">85 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doces">
+          <div class="card-img">🍪</div>
+          <div class="card-body">
+            <h3>Broa de Mel</h3>
+            <p>Doce tradicional com mel e especiarias.</p>
+            <p class="card-preco">175 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bebidas -->
+        <article class="card" data-cat="bebidas">
+          <div class="card-img">☕</div>
+          <div class="card-body">
+            <h3>Café Expresso</h3>
+            <p>Grãos selecionados, extraído na hora.</p>
+            <p class="card-preco">65 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="bebidas">
+          <div class="card-img">🥛</div>
+          <div class="card-body">
+            <h3>Galão</h3>
+            <p>Café com leite cremoso, servido em copo alto.</p>
+            <p class="card-preco">100 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Outros -->
+        <article class="card" data-cat="outros">
+          <div class="card-img">🎁</div>
+          <div class="card-body">
+            <h3>Cabaz de Pães</h3>
+            <p>Seleção de 5 pães diferentes para o fim de semana.</p>
+            <p class="card-preco">600 MT</p>
+            <div class="card-footer">
+              <button class="btn btn-primario" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Adicionar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROMOÇÕES ========== -->
+  <section class="section" id="promocoes">
+    <div class="container">
+      <div class="section-titulo">
+        <h2>Promoções</h2>
+      </div>
+      <p class="section-subtitulo">Aproveite as ofertas especiais desta semana.</p>
+
+      <div class="cards-grid">
+        <div class="promo-card">
+          <div class="promo-info">
+            <h3>Pack Café da Manhã</h3>
+            <p>2 croissants + 2 pastéis de nata + 2 cafés</p>
+            <p class="promo-preco"><small>685 MT</small> 480 MT</p>
+            <a href="#encomendas" class="btn btn-claro mt-1">Quero esta promoção</a>
+          </div>
+        </div>
+
+        <div class="promo-card" style="background: linear-gradient(135deg, #6D4C41, #4A2C0A);">
+          <div class="promo-info">
+            <h3>Bolo de Aniversário</h3>
+            <p>Qualquer bolo de 1 kg + decoração personalizada</p>
+            <p class="promo-preco"><small>1.960 MT</small> 1.550 MT</p>
+            <a href="#encomendas" class="btn btn-claro mt-1">Encomendar agora</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ENCOMENDAS ========== -->
+  <section class="section" id="encomendas" style="background: var(--cor-fundo-alt);">
+    <div class="container">
+      <div class="section-titulo">
+        <h2>Encomendas</h2>
+      </div>
+      <p class="section-subtitulo">Faça a sua encomenda com antecedência. Respondemos em menos de 2 horas.</p>
+
+      <div class="form-container">
+        <form id="formEncomenda">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" required placeholder="O seu nome">
+            </div>
+            <div class="form-group">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" required placeholder="9XX XXX XXX">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="email@exemplo.com">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tipo">Tipo de encomenda</label>
+              <select id="tipo" name="tipo" required>
+                <option value="">Selecione...</option>
+                <option value="pao">Pães</option>
+                <option value="bolo">Bolo / Aniversário</option>
+                <option value="salgados">Salgados (festa)</option>
+                <option value="doces">Doces</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="data">Data de levantamento</label>
+              <input type="date" id="data" name="data" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="detalhes">Detalhes da encomenda</label>
+            <textarea id="detalhes" name="detalhes" rows="4" required placeholder="Descreva o que precisa (quantidade, sabores, mensagem no bolo, etc.)"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primario" style="width: 100%;">Enviar Encomenda</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTOS ========== -->
+  <section class="section" id="contactos">
+    <div class="container">
+      <div class="section-titulo">
+        <h2>Contactos</h2>
+      </div>
+
+      <div class="contactos-grid">
+        <div class="contacto-card">
+          <span class="contacto-icon">📞</span>
+          <h3>Telefone</h3>
+          <p>+351 912 345 678</p>
+          <p>Seg–Sáb: 7h–20h</p>
+        </div>
+        <div class="contacto-card">
+          <span class="contacto-icon">✉️</span>
+          <h3>Email</h3>
+          <p>ola@padariabelohorizonte.pt</p>
+          <p>Respondemos em 24h</p>
+        </div>
+        <div class="contacto-card">
+          <span class="contacto-icon">📱</span>
+          <h3>WhatsApp</h3>
+          <p>+351 912 345 678</p>
+          <p>Encomendas rápidas</p>
+        </div>
+        <div class="contacto-card">
+          <span class="contacto-icon">🕐</span>
+          <h3>Horário</h3>
+          <p>Segunda a Sábado</p>
+          <p>07:00 – 20:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LOCALIZAÇÃO ========== -->
+  <section class="section" id="localizacao" style="background: var(--cor-fundo-alt);">
+    <div class="container">
+      <div class="section-titulo">
+        <h2>Localização</h2>
+      </div>
+      <p class="section-subtitulo">Venha visitar-nos. O cheiro do pão fresco guia o caminho.</p>
+
+      <div class="mapa-placeholder">
+        <span class="emoji">📍</span>
+        <h3>Rua das Flores, 123</h3>
+        <p>1200-001 Maputo Chinonanquila</p>
+        <p style="margin-top: 1rem; color: var(--cor-texto-claro);">Perto do Metro Baixa-Chiado · Estacionamento nas redondezas</p>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-primario mt-2">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">🥖</span>
+            <span>Belo Horizonte</span>
+          </a>
+          <p>Padaria artesanal com o melhor da tradição portuguesa. Pão fresco todos os dias.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="#promocoes">Promoções</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Cliente</h4>
+          <ul>
+            <li><a href="cliente.html">Login</a></li>
+            <li><a href="cliente.html#criar">Criar conta</a></li>
+            <li><a href="cliente.html">Meus pedidos</a></li>
+            <li><a href="#encomendas">Encomendas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li>841234567</li>
+            <li>ola@padariabelohorizonte.pt</li>
+            <li>Rua das Flores, 123</li>
+            <li>Maputo, Chinonanquila</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Padaria Belo Horizonte. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
