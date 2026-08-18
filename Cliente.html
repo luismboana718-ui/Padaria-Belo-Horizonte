@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Cliente | Padaria Belo Horizonte</title>
+  <meta name="description" content="Aceda à sua conta, veja pedidos e histórico na Padaria Belo Horizonte.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">🥖</span>
+          <span>Belo Horizonte</span>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">← Voltar ao Site</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== LOGIN / CRIAR CONTA ========== -->
+  <div class="auth-container" id="authSection">
+    <div class="auth-card">
+      <h2>Área do Cliente</h2>
+      <p class="subtitulo">Entre na sua conta ou crie uma nova</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="criar">Criar conta</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="formLogin">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required placeholder="email@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primario" style="width: 100%;">Entrar</button>
+        <p class="auth-footer">
+          <a href="#">Esqueceu a password?</a>
+        </p>
+      </form>
+
+      <!-- CRIAR CONTA -->
+      <form id="formCriar" class="hidden">
+        <div class="form-group">
+          <label for="criarNome">Nome completo</label>
+          <input type="text" id="criarNome" required placeholder="O seu nome">
+        </div>
+        <div class="form-group">
+          <label for="criarEmail">Email</label>
+          <input type="email" id="criarEmail" required placeholder="email@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label for="criarTelefone">Telefone</label>
+          <input type="tel" id="criarTelefone" required placeholder="9XX XXX XXX">
+        </div>
+        <div class="form-group">
+          <label for="criarPassword">Password</label>
+          <input type="password" id="criarPassword" required placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="form-group">
+          <label for="criarPassword2">Confirmar password</label>
+          <input type="password" id="criarPassword2" required placeholder="Repita a password">
+        </div>
+        <button type="submit" class="btn btn-primario" style="width: 100%;">Criar conta</button>
+        <p class="auth-footer">
+          Já tem conta? <a href="#" id="linkLogin">Faça login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD (após login) ========== -->
+  <div class="cliente-dashboard hidden" id="dashboard">
+    <div class="dashboard-header">
+      <div class="container">
+        <h1>Olá, <span id="nomeCliente">Cliente</span>! 👋</h1>
+        <p>Bem-vindo à sua área pessoal da Padaria Belo Horizonte</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="dashboard-nav">
+        <a href="#perfil" class="active" data-section="perfil">Perfil</a>
+        <a href="#pedidos" data-section="pedidos">Meus pedidos</a>
+        <a href="#historico" data-section="historico">Histórico</a>
+        <a href="#" id="btnLogout">Terminar sessão</a>
+      </nav>
+
+      <!-- PERFIL -->
+      <div id="sec-perfil">
+        <h2 class="mb-2">O meu perfil</h2>
+        <div class="form-container" style="max-width: 500px; margin: 0;">
+          <form id="formPerfil">
+            <div class="form-group">
+              <label for="perfilNome">Nome</label>
+              <input type="text" id="perfilNome" value="Maria Silva">
+            </div>
+            <div class="form-group">
+              <label for="perfilEmail">Email</label>
+              <input type="email" id="perfilEmail" value="maria@email.com">
+            </div>
+            <div class="form-group">
+              <label for="perfilTelefone">Telefone</label>
+              <input type="tel" id="perfilTelefone" value="912 345 678">
+            </div>
+            <div class="form-group">
+              <label for="perfilMorada">Morada de entrega</label>
+              <input type="text" id="perfilMorada" value="Rua das Flores, 45, Lisboa">
+            </div>
+            <button type="submit" class="btn btn-primario">Guardar alterações</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- MEUS PEDIDOS -->
+      <div id="sec-pedidos" class="hidden">
+        <h2 class="mb-2">Meus pedidos</h2>
+        <p style="color:var(--cor-texto-claro)">A carregar pedidos...</p>
+      </div>
+
+      <!-- HISTÓRICO -->
+      <div id="sec-historico" class="hidden">
+        <h2 class="mb-2">Histórico de pedidos</h2>
+        <p style="color:var(--cor-texto-claro)">A carregar histórico...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER simples -->
+  <footer class="footer" style="margin-top: 3rem;">
+    <div class="container">
+      <div class="footer-bottom" style="border: none; padding-top: 0;">
+        <p>© 2026 Padaria Belo Horizonte · <a href="index.html" style="color: var(--cor-destaque);">Voltar ao site</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // ========== TABS LOGIN / CRIAR CONTA ==========
+    const tabs = document.querySelectorAll('.auth-tab');
+    const formLogin = document.getElementById('formLogin');
+    const formCriar = document.getElementById('formCriar');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        if (tab.dataset.tab === 'login') {
+          formLogin.classList.remove('hidden');
+          formCriar.classList.add('hidden');
+        } else {
+          formLogin.classList.add('hidden');
+          formCriar.classList.remove('hidden');
+        }
+      });
+    });
+
+    // ========== AUTH STATE LISTENER (Firebase) ==========
+    onAuthStateChanged(async (user) => {
+      if (user) {
+        // Utilizador autenticado → mostrar dashboard
+        document.getElementById('authSection').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+
+        try {
+          const perfil = await carregarPerfil(user.uid);
+          const nome = (perfil && perfil.nome) ? perfil.nome : (user.email || 'Cliente').split('@')[0];
+          document.getElementById('nomeCliente').textContent = nome;
+
+          // Preencher formulário de perfil
+          if (perfil) {
+            document.getElementById('perfilNome').value = perfil.nome || '';
+            document.getElementById('perfilEmail').value = perfil.email || user.email || '';
+            document.getElementById('perfilTelefone').value = perfil.telefone || '';
+            document.getElementById('perfilMorada').value = perfil.morada || '';
+          } else {
+            document.getElementById('perfilEmail').value = user.email || '';
+          }
+
+          // Carregar pedidos reais
+          await carregarEExibirPedidos(user.uid);
+        } catch (err) {
+          console.error('Erro ao carregar perfil:', err);
+          document.getElementById('nomeCliente').textContent = (user.email || 'Cliente').split('@')[0];
+        }
+
+        window.scrollTo(0, 0);
+      } else {
+        // Não autenticado → mostrar login
+        document.getElementById('dashboard').classList.add('hidden');
+        document.getElementById('authSection').classList.remove('hidden');
+      }
+    });
+
+    // ========== LOGIN ==========
+    formLogin.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = formLogin.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'A entrar...';
+
+      try {
+        await fazerLogin(email, password);
+        // onAuthStateChanged trata o resto
+      } catch (err) {
+        console.error(err);
+        let msg = 'Erro ao entrar. Verifique o email e a password.';
+        if (err.code === 'auth/user-not-found') msg = 'Utilizador não encontrado.';
+        if (err.code === 'auth/wrong-password') msg = 'Password incorreta.';
+        if (err.code === 'auth/invalid-email') msg = 'Email inválido.';
+        alert(msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar';
+      }
+    });
+
+    // ========== CRIAR CONTA ==========
+    formCriar.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('criarNome').value.trim();
+      const email = document.getElementById('criarEmail').value.trim();
+      const telefone = document.getElementById('criarTelefone').value.trim();
+      const pass1 = document.getElementById('criarPassword').value;
+      const pass2 = document.getElementById('criarPassword2').value;
+
+      if (pass1 !== pass2) {
+        alert('As passwords não coincidem.');
+        return;
+      }
+      if (pass1.length < 6) {
+        alert('A password deve ter pelo menos 6 caracteres.');
+        return;
+      }
+
+      const btn = formCriar.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'A criar conta...';
+
+      try {
+        await criarConta(email, pass1, nome, telefone);
+        alert('Conta criada com sucesso! Bem-vindo(a)! 🥖');
+        // onAuthStateChanged trata o resto
+      } catch (err) {
+        console.error(err);
+        let msg = 'Erro ao criar conta.';
+        if (err.code === 'auth/email-already-in-use') msg = 'Este email já está registado.';
+        if (err.code === 'auth/weak-password') msg = 'Password demasiado fraca.';
+        if (err.code === 'auth/invalid-email') msg = 'Email inválido.';
+        alert(msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Criar conta';
+      }
+    });
+
+    // ========== NAVEGAÇÃO DASHBOARD ==========
+    document.querySelectorAll('.dashboard-nav a[data-section]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.dashboard-nav a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        ['perfil', 'pedidos', 'historico'].forEach(sec => {
+          document.getElementById('sec-' + sec).classList.add('hidden');
+        });
+        document.getElementById('sec-' + link.dataset.section).classList.remove('hidden');
+      });
+    });
+
+    // ========== LOGOUT ==========
+    document.getElementById('btnLogout').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        await terminarSessao();
+        formLogin.reset();
+      } catch (err) {
+        console.error(err);
+        alert('Erro ao terminar sessão.');
+      }
+    });
+
+    // ========== GUARDAR PERFIL (Realtime Database) ==========
+    document.getElementById('formPerfil').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = obterUtilizadorAtual();
+      if (!user) {
+        alert('Sessão expirada. Faça login novamente.');
+        return;
+      }
+
+      const dados = {
+        nome: document.getElementById('perfilNome').value.trim(),
+        email: document.getElementById('perfilEmail').value.trim(),
+        telefone: document.getElementById('perfilTelefone').value.trim(),
+        morada: document.getElementById('perfilMorada').value.trim()
+      };
+
+      try {
+        await atualizarPerfil(user.uid, dados);
+        document.getElementById('nomeCliente').textContent = dados.nome || 'Cliente';
+        alert('Perfil atualizado com sucesso!');
+      } catch (err) {
+        console.error(err);
+        alert('Erro ao guardar perfil.');
+      }
+    });
+
+    // ========== CARREGAR E EXIBIR PEDIDOS ==========
+    async function carregarEExibirPedidos(uid) {
+      const secPedidos = document.getElementById('sec-pedidos');
+      const secHistorico = document.getElementById('sec-historico');
+
+      try {
+        const pedidos = await carregarPedidosUtilizador(uid);
+
+        // Separar ativos vs histórico
+        const ativos = pedidos.filter(p => p.status === 'pendente' || p.status === 'preparacao' || p.status === 'aguarda');
+        const historico = pedidos.filter(p => p.status === 'entregue' || p.status === 'cancelado');
+
+        // Meus pedidos (ativos)
+        if (ativos.length === 0) {
+          secPedidos.innerHTML = '<h2 class="mb-2">Meus pedidos</h2><p style="color:var(--cor-texto-claro)">Ainda não tem pedidos em curso.</p>';
+        } else {
+          let html = '<h2 class="mb-2">Meus pedidos</h2>';
+          ativos.forEach(p => {
+            const statusClass = p.status === 'preparacao' ? 'status-preparacao' :
+                                p.status === 'pendente' ? 'status-pendente' : 'status-preparacao';
+            const statusTexto = p.status === 'preparacao' ? 'Em preparação' :
+                                p.status === 'pendente' ? 'Pendente' : p.status;
+            html += `
+              <div class="pedido-card">
+                <div>
+                  <h4>Pedido #${p.id.substring(0, 6).toUpperCase()}</h4>
+                  <p style="margin: 0.3rem 0; font-size: 0.95rem;">${p.detalhes || p.tipo || 'Encomenda'}</p>
+                  <p style="margin: 0; font-size: 0.9rem; color: var(--cor-texto-claro);">
+                    ${new Date(p.criadoEm).toLocaleString('pt-MZ')} · Levantamento: ${p.dataLevantamento || '—'}
+                  </p>
+                </div>
+                <div style="text-align: right;">
+                  <span class="pedido-status ${statusClass}">${statusTexto}</span>
+                </div>
+              </div>`;
+          });
+          secPedidos.innerHTML = html;
+        }
+
+        // Histórico
+        if (historico.length === 0) {
+          secHistorico.innerHTML = '<h2 class="mb-2">Histórico de pedidos</h2><p style="color:var(--cor-texto-claro)">Ainda não tem histórico de pedidos.</p>';
+        } else {
+          let html = '<h2 class="mb-2">Histórico de pedidos</h2>';
+          historico.forEach(p => {
+            html += `
+              <div class="pedido-card">
+                <div>
+                  <h4>Pedido #${p.id.substring(0, 6).toUpperCase()}</h4>
+                  <p style="margin: 0.3rem 0; font-size: 0.95rem;">${p.detalhes || p.tipo || 'Encomenda'}</p>
+                  <p style="margin: 0; font-size: 0.9rem; color: var(--cor-texto-claro);">
+                    ${new Date(p.criadoEm).toLocaleDateString('pt-MZ')}
+                  </p>
+                </div>
+                <div style="text-align: right;">
+                  <span class="pedido-status status-entregue">Entregue</span>
+                </div>
+              </div>`;
+          });
+          secHistorico.innerHTML = html;
+        }
+      } catch (err) {
+        console.error('Erro ao carregar pedidos:', err);
+      }
+    }
+
+    // Hash para abrir criar conta
+    if (window.location.hash === '#criar') {
+      tabs[1].click();
+    }
+  </script>
+</body>
+</html>
